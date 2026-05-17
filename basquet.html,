@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PRO BASKET HUB DANIELS</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #121212; 
+            color: #eeeeee;
+        }
+        header {
+            background: linear-gradient(135deg, #e65c00, #f9d423); 
+            color: #000;
+            padding: 35px 15px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.6);
+        }
+        header h1 {
+            margin: 0;
+            font-size: 2rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        header p {
+            margin: 5px 0 0 0;
+            font-weight: bold;
+            opacity: 0.8;
+        }
+        .container {
+            padding: 15px;
+        }
+        section h2 {
+            color: #ff7700;
+            border-bottom: 3px solid #ff7700;
+            padding-bottom: 8px;
+            margin-top: 35px;
+            font-size: 1.6rem;
+            text-transform: uppercase;
+        }
+        
+        .card {
+            background-color: #1e1e1e;
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 15px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+            border: 1px solid #2d2d2d;
+            cursor: pointer;
+        }
+        .card:active {
+            background-color: #2b2b2b; 
+        }
+
+        /* Sección Equipos */
+        .team-box {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        .team-badge {
+            font-size: 2.5rem;
+            min-width: 50px;
+            text-align: center;
+        }
+        .team-info h3 {
+            margin: 0 0 5px 0;
+            color: #f9d423;
+        }
+        .team-info p {
+            margin: 0;
+            font-size: 0.9rem;
+            color: #ccc;
+        }
+        .tap-hint {
+            font-size: 0.75rem;
+            color: #ff7700;
+            margin-top: 5px;
+            display: block;
+        }
+
+        /* Sección Jugadores */
+        .player-box {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+        .player-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .player-num {
+            background-color: #ff7700;
+            color: #000;
+            font-weight: bold;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 0.9rem;
+        }
+        .player-name {
+            margin: 0;
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+        .player-desc {
+            margin: 0;
+            font-size: 0.9rem;
+            color: #b3b3b3;
+        }
+
+        /* Grid del Catálogo de Productos */
+        .shop-grid {
+            display: grid;
+            grid-template-columns: 1fr; 
+            gap: 15px;
+        }
+        @media(min-width: 480px) {
+            .shop-grid { grid-template-columns: 1fr 1fr; } 
+        }
+        .product-card {
+            background-color: #1e1e1e;
+            border: 1px solid #2d2d2d;
+            border-radius: 12px;
+            padding: 15px;
+            text-align: center;
+        }
+        .product-img-container {
+            width: 100%;
+            height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #151515;
+            border-radius: 8px;
+            margin-bottom: 12px;
+            overflow: hidden;
+        }
+        .product-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 6px;
+        }
+        .product-title {
+            font-size: 1.1rem;
+            font-weight: bold;
+            margin: 8px 0 4px 0;
+            color: #fff;
+        }
+
+        /* Ventana Flotante (Modal) */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.85);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+            z-index: 1000;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+        .modal-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        .modal-content {
+            background-color: #222;
+            border: 2px solid #ff7700;
+            border-radius: 15px;
+            padding: 25px;
+            max-width: 400px;
+            width: 100%;
+            position: relative;
+            transform: scale(0.8);
+            transition: transform 0.3s ease;
+        }
+        .modal-overlay.active .modal-content {
+            transform: scale(1);
+        }
+        .close-btn {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            font-size: 1.8rem;
+            color: #ff7700;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        .modal-title {
+            color: #f9d423;
+            margin-top: 0;
+            font-size: 1.5rem;
+            border-bottom: 1px solid #444;
+            padding-bottom: 10px;
+        }
+        .modal-body p {
+            font-size: 0.95rem;
+            line-height: 1.5;
+            color: #ddd;
+        }
+
+        footer {
+            background-color: #0a0a0a;
+            color: #666;
+            text-align: center;
+            padding: 20px 15px;
+            margin-top: 50px;
+            font-size: 0.8rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>🏀 PRO BASKET HUB DANIELS 🏀</h1>
+        <p>Toca un equipo o jugador para ver más</p>
+    </header>
+
+    <div class="container">
+        
+        <!-- SECCIÓN EQUIPOS -->
+        <section>
+            <h2>Equipos Destacados</h2>
+            
+            <div class="card team-box" onclick="showInfo('Los Angeles Lakers', '🏆 Campeonatos: 17<br><br>📍 Sede: Los Ángeles, California<br><br>📝 Fundados en 1947. Es la franquicia con más victorias en la historia de la liga. Por aquí pasaron leyendas gigantescas como Magic Johnson, Shaquille O\'Neal y Kobe Bryant. Sus duelos contra los Celtics son la mayor rivalidad del deporte.')">
+                <div class="team-badge">💜</div>
+                <div class="team-info">
+                    <h3>Los Angeles Lakers</h3>
+                    <p>Una de las franquicias más glamorosas de la NBA con 17 campeonatos.</p>
+                    <span class="tap-hint">⚡ Toca para ver estadísticas</span>
+                </div>
+            </div>
+
+            <div class="card team-box" onclick="showInfo('Chicago Bulls', '🏆 Campeonatos: 6 (Perfectos en Finales)<br><br>📍 Sede: Chicago, Illinois<br><br>📝 Vivieron su era dorada en los 90 bajo el liderazgo de Michael Jordan y Scottie Pippen, logrando dos \'three-peats\' (tres campeonatos seguidos). Su logo del toro rojo jamás ha sido modificado.')">
+                <div class="team-badge">❤️</div>
+                <div class="team-info">
+                    <h3>Chicago Bulls</h3>
+                    <p>El legendario equipo que dominó por completo los años 90.</p>
+                    <span class="tap-hint">⚡ Toca para ver estadísticas</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN JUGADORES -->
+        <section>
+            <h2>Estrellas de la Cancha</h2>
+            
+            <div class="card player-box" onclick="showInfo('LeBron James', '🎖️ Logros: 4 veces Campeón de la NBA, 4 MVP de las Finales.<br><br>👑 Récord histórico: Máximo anotador de todos los tiempos en la NBA.<br><br>💪 Estilo: Combina una musculatura de ala-pívot con la velocidad y agilidad de un base.')">
+                <div class="player-header">
+                    <span class="player-num">#23</span>
+                    <h3 class="player-name">LeBron James</h3>
+                </div>
+                <p class="player-desc">Poder físico puro combinado con una mente brillante en la duela.</p>
+                <span class="tap-hint">⚡ Toca para ver biografía</span>
+            </div>
+
+            <div class="card player-box" onclick="showInfo('Michael Jordan', '🎖️ Logros: 6 veces Campeón de la NBA, 6 MVP de las Finales.<br><br>🏀 Impacto: Considerado el GOAT. Su capacidad de mantenerse suspendido en el aire cambió la industria del deporte global.')">
+                <div class="player-header">
+                    <span class="player-num">#23</span>
+                    <h3 class="player-name">Michael Jordan</h3>
+                </div>
+                <p class="player-desc">El competidor definitivo que internacionalizó la NBA.</p>
+                <span class="tap-hint">⚡ Toca para ver biografía</span>
+            </div>
+        </section>
+
+        <!-- SECCIÓN GALERÍA DE EQUIPAMIENTO -->
+        <section>
+            <h2>Galería de Equipamiento</h2>
+            <div class="shop-grid">
+                
+                <!-- Tenis -->
+                <div class="product-card">
+                    <div class="product-img-container">
+                        <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500&q=80" alt="Tenis de Básquetbol" class="product-img">
+                    </div>
+                    <div class="product-title">Tenis Rendimiento Pro</div>
+                    <p style="color:#aaa; font-size:0.85rem; margin:0;">Soporte de tobillo y máxima amortiguación.</p>
+                </div>
+
+                <!-- Balón -->
+                <div class="product-card">
+                    <div class="product-img-container">
+                        <img src="https://images.unsplash.com/photo-1519766304817-4f37bda74a27?w=500&q=80" alt="Balón de Básquetbol" class="product-img">
+                    </div>
+                    <div class="product-title">Balón Oficial Competition</div>
+                    <p style="color:#aaa; font-size:0.85rem; margin:0;">Agarre de piel sintética texturizada.</p>
+                </div>
+
+                <!-- Uniforme -->
+                <div class="product-card">
+                    <div class="product-img-container">
+                        <img src="https://images.unsplash.com/photo-1515523110800-9415d13b84a8?w=500&q=80" alt="Jersey de Básquetbol" class="product-img">
+                    </div>
+                    <div class="product-title">Jersey de Entrenamiento</div>
+                    <p style="color:#aaa; font-size:0.85rem; margin:0;">Tela transpirable de secado rápido.</p>
+                </div>
+
+            </div>
+        </section>
+
+    </div>
+
+    <!-- ESTRUCTURA DE LA VENTANA FLOTANTE (MODAL) -->
+    <div id="infoModal" class="modal-overlay" onclick="closeModal()">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <h3 id="modalTitle" class="modal-title">Título</h3>
+            <div class="modal-body">
+                <p id="modalText">Información...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- CÓDIGO JAVASCRIPT -->
+    <script>
+        function showInfo(title, text) {
+            document.getElementById('modalTitle').innerText = title;
+            document.getElementById('modalText').innerHTML = text;
+            document.getElementById('infoModal').classList.add('active');
+        }
+
+        function closeModal() {
+            document.getElementById('infoModal').classList.remove('active');
+        }
+    </script>
+
+    <footer>
+        <p>© 2026 PRO BASKET HUB DANIELS • Edición Personalizada</p>
+    </footer>
+
+</body>
+</html>
+
+
+
+
+
+
